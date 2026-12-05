@@ -32,8 +32,8 @@ router.get('/setup-data', protect, async (req, res) => {
         const compsRaw = await db.collection('competition-names').find({}).sort({ 'comp-name': 1 }).toArray();
         const competitions = compsRaw.map(c => c['comp-name'] || c.name || '').filter(Boolean);
 
-        // Fetch active golfers
-        const golfers = await Golfer.find({ active: { $ne: false } }, '_id name').sort({ name: 1 }).lean();
+        // Fetch all golfers so historical or deactivated players remain selectable.
+        const golfers = await Golfer.find({}, '_id name active').sort({ name: 1 }).lean();
 
         res.json({ competitions, golfers });
     } catch (err) {

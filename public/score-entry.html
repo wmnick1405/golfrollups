@@ -130,7 +130,8 @@
             for (let i = 1; i <= count; i++) {
                 let optionsHtml = `<option value="">-- Select Golfer ${i} --</option>`;
                 availableGolfers.forEach(g => {
-                    optionsHtml += `<option value="${g._id}">${g.name}</option>`;
+                    const status = g.active === false ? ' (Deactivated)' : '';
+                    optionsHtml += `<option value="${g._id}">${g.name}${status}</option>`;
                 });
 
                 container.innerHTML += `
